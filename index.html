@@ -432,9 +432,34 @@
       font-size: 1.2rem;
     }
 
+    .card h3 a {
+      color: var(--dark);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .card h3 a:hover {
+      color: var(--primary);
+    }
+
     .card p {
       color: var(--muted);
       font-size: 0.95rem;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .card-link:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
     }
 
     /* Pricing Cards */
@@ -873,8 +898,9 @@
       <div class="grid-3">
         <div class="card">
           <span class="card-badge">SEO Audit</span>
-          <h3>dkbrains.com</h3>
+          <h3><a href="https://dkbrains.com/" target="_blank" rel="noopener noreferrer">dkbrains.com</a></h3>
           <p>Digital presence and SEO optimization audited for faster performance and better search visibility.</p>
+          <a href="https://dkbrains.com/" target="_blank" rel="noopener noreferrer" class="card-link">Visit Website &rarr;</a>
         </div>
         <div class="card">
           <span class="card-badge">On-Page SEO</span>
