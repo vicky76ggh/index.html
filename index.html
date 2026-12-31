@@ -568,6 +568,42 @@
       color: var(--muted);
     }
 
+    /* Calendar Embed */
+    .calendar-container {
+      max-width: 980px;
+      margin: auto;
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .calendar-container iframe {
+      width: 100%;
+      height: 660px;
+      border: 0;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .calendar-fallback {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .calendar-fallback a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .calendar-fallback a:hover {
+      text-decoration: underline;
+    }
+
     /* Contact Form */
     .contact-container {
       max-width: 620px;
@@ -720,6 +756,9 @@
       .pricing-card.featured:hover {
         transform: translateY(-6px);
       }
+      .calendar-container iframe {
+        height: 580px;
+      }
     }
   </style>
 </head>
@@ -743,10 +782,10 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#portfolio">Work</a></li>
-          <li><a href="#process">Process</a></li>
+          <li><a href="#booking">Book Demo</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <a href="#contact" class="btn-primary">Get a Quote</a>
+        <a href="#booking" class="btn-primary">Book a Demo</a>
       </nav>
     </header>
 
@@ -757,7 +796,7 @@
         <p>At <strong>Connect Together</strong>, we design fast, custom-coded, SEO-friendly websites that turn visitors into real customers.</p>
         <div class="hero-buttons">
           <a href="#pricing" class="btn-primary">View Pricing Plans</a>
-          <a href="#portfolio" class="btn-outline">View Our Work</a>
+          <a href="#booking" class="btn-outline">Book Free Demo</a>
         </div>
       </div>
 
@@ -941,50 +980,69 @@
     </div>
   </section>
 
-  <!-- Contact Form (Web3Forms Integration) -->
+  <!-- Calendar Booking Section -->
   <div class="alt-bg">
-    <section id="contact">
+    <section id="booking">
       <div class="section-title">
-        <h2>Start a Project</h2>
-        <p>Tell us about your website idea and we'll get back to you soon.</p>
+        <h2>Book a Free Demo Call</h2>
+        <p>Pick a date and time that works best for you to discuss your website or SEO goals.</p>
       </div>
-      <div class="contact-container">
-        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="bf65bed8-5ca9-4c3d-9a89-aed0aa0a4a11">
-          
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter your name" required>
-          </div>
-
-          <div class="form-group">
-            <label for="contact-info">Email or Phone Number</label>
-            <input type="text" id="contact-info" name="email" placeholder="you@example.com or WhatsApp number" required>
-          </div>
-
-          <div class="form-group">
-            <label for="service">Service / Package Needed</label>
-            <select id="service" name="service">
-              <option value="Starter (Basic) - ₹4,999">Starter (Basic) - ₹4,999</option>
-              <option value="Business Growth (Standard) - ₹11,999">Business Growth (Standard) - ₹11,999</option>
-              <option value="Pro Custom (Advance) - ₹24,999">Pro Custom (Advance) - ₹24,999</option>
-              <option value="Website Redesign">Website Redesign</option>
-              <option value="SEO & Google Listing">SEO &amp; Google Business Profile</option>
-              <option value="Other / Custom Quote">Other / Custom Quote</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Project Details</label>
-            <textarea id="message" name="message" rows="4" placeholder="Briefly describe what you need..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
-          <div id="form-status"></div>
-        </form>
+      <div class="calendar-container">
+        <iframe
+          src="https://cal.com/vicky-l0y0dk?embed=true"
+          title="Book a demo call with Vicky on Cal.com"
+          loading="lazy">
+        </iframe>
       </div>
+      <p class="calendar-fallback">
+        Calendar load na ho to
+        <a href="https://cal.com/vicky-l0y0dk" target="_blank" rel="noopener noreferrer">yahan click karke direct Cal.com par book karein</a>.
+      </p>
     </section>
   </div>
+
+  <!-- Contact Form (Web3Forms Integration) -->
+  <section id="contact">
+    <div class="section-title">
+      <h2>Start a Project</h2>
+      <p>Tell us about your website idea and we'll get back to you soon.</p>
+    </div>
+    <div class="contact-container">
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="bf65bed8-5ca9-4c3d-9a89-aed0aa0a4a11">
+        
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-info">Email or Phone Number</label>
+          <input type="text" id="contact-info" name="email" placeholder="you@example.com or WhatsApp number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Service / Package Needed</label>
+          <select id="service" name="service">
+            <option value="Starter (Basic) - ₹4,999">Starter (Basic) - ₹4,999</option>
+            <option value="Business Growth (Standard) - ₹11,999">Business Growth (Standard) - ₹11,999</option>
+            <option value="Pro Custom (Advance) - ₹24,999">Pro Custom (Advance) - ₹24,999</option>
+            <option value="Website Redesign">Website Redesign</option>
+            <option value="SEO & Google Listing">SEO &amp; Google Business Profile</option>
+            <option value="Other / Custom Quote">Other / Custom Quote</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Project Details</label>
+          <textarea id="message" name="message" rows="4" placeholder="Briefly describe what you need..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+        <div id="form-status"></div>
+      </form>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer>
@@ -993,10 +1051,10 @@
 
   <!-- Floating Left Buttons -->
   <div class="floating-left">
-    <a href="#contact" class="fab-circle fab-demo" title="Schedule a Demo">Book<br>Demo</a>
+    <a href="https://cal.com/vicky-l0y0dk" target="_blank" rel="noopener noreferrer" class="fab-circle fab-demo" title="Schedule a Demo">Book<br>Demo</a>
     <a href="#contact" class="fab-circle fab-call" title="Contact Us">&#9742;</a>
     <!-- Replace 91XXXXXXXXXX with your actual WhatsApp number -->
-    <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Connect%20Together,%20I%20want%20to%20discuss%20a%20website%20project." target="_blank" class="fab-circle fab-wa" title="Chat on WhatsApp">&#128172;</a>
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Connect%20Together,%20I%20want%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" class="fab-circle fab-wa" title="Chat on WhatsApp">&#128172;</a>
   </div>
 
   <!-- Floating Right Pill -->
