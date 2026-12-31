@@ -26,6 +26,7 @@
       --muted: #64748b;
       --bg: #ffffff;
       --soft-bg: #f8fafc;
+      --success: #16a34a;
     }
 
     html {
@@ -159,6 +160,7 @@
       font-weight: 600;
       font-size: 0.95rem;
       display: inline-block;
+      text-align: center;
       transition: all 0.25s ease;
       border: none;
       cursor: pointer;
@@ -179,6 +181,7 @@
       font-weight: 600;
       font-size: 0.95rem;
       display: inline-block;
+      text-align: center;
       background: rgba(255, 255, 255, 0.85);
       transition: all 0.25s ease;
     }
@@ -394,7 +397,7 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 26px;
     }
 
@@ -432,6 +435,112 @@
     .card p {
       color: var(--muted);
       font-size: 0.95rem;
+    }
+
+    /* Pricing Cards */
+    .pricing-card {
+      background: #ffffff;
+      padding: 36px 28px;
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(79, 70, 229, 0.12);
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 16px 40px rgba(79, 70, 229, 0.15);
+      transform: scale(1.03);
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.03) translateY(-6px);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .plan-price {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .plan-price span {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .plan-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 22px 0;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .plan-features li {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pricing-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     /* Contact Form */
@@ -580,6 +689,12 @@
       .hero-visual {
         flex-direction: column;
       }
+      .pricing-card.featured {
+        transform: scale(1);
+      }
+      .pricing-card.featured:hover {
+        transform: translateY(-6px);
+      }
     }
   </style>
 </head>
@@ -601,6 +716,7 @@
         </a>
         <ul class="nav-links">
           <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
           <li><a href="#portfolio">Work</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -615,7 +731,7 @@
         <h1>Creating Digital<br>Experiences</h1>
         <p>At <strong>Connect Together</strong>, we design fast, custom-coded, SEO-friendly websites that turn visitors into real customers.</p>
         <div class="hero-buttons">
-          <a href="#contact" class="btn-primary">Start Your Project</a>
+          <a href="#pricing" class="btn-primary">View Pricing Plans</a>
           <a href="#portfolio" class="btn-outline">View Our Work</a>
         </div>
       </div>
@@ -678,98 +794,171 @@
     </section>
   </div>
 
-  <!-- Portfolio -->
-  <section id="portfolio">
+  <!-- Pricing Plans -->
+  <section id="pricing">
     <div class="section-title">
-      <h2>Featured Projects</h2>
-      <p>Some of the websites and digital assets we have worked on.</p>
+      <h2>Transparent Pricing Plans</h2>
+      <p>Simple, real-world packages with zero hidden charges. Choose the plan that fits your business stage.</p>
     </div>
+
     <div class="grid-3">
-      <div class="card">
-        <span class="card-badge">SEO Audit</span>
-        <h3>dkbrains.com</h3>
-        <p>Digital presence and SEO optimization audited for faster performance and better search visibility.</p>
+      <!-- Basic Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Starter (Basic)</div>
+        <div class="plan-desc">Best for personal brands, freelancers &amp; new local shops.</div>
+        <div class="plan-price">₹4,999 <span>/ one-time</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Single-Page Landing Website (up to 4 sections)</li>
+          <li>100% Mobile &amp; Tablet Responsive</li>
+          <li>Custom HTML, CSS &amp; JS (Fast Loading)</li>
+          <li>Working Contact Form &amp; WhatsApp Button</li>
+          <li>Basic On-Page SEO (Title &amp; Meta Tags)</li>
+          <li>Delivery in 3–5 Days</li>
+          <li>1 Month Free Technical Support</li>
+        </ul>
+        <a href="#contact" class="btn-outline" onclick="selectPlan('Starter (Basic) - ₹4,999')">Choose Basic</a>
       </div>
-      <div class="card">
-        <span class="card-badge">On-Page SEO</span>
-        <h3>booknomics.com</h3>
-        <p>On-page SEO structure and content optimization review for improved organic reach.</p>
+
+      <!-- Standard Plan (Featured) -->
+      <div class="pricing-card featured">
+        <div class="popular-badge">MOST POPULAR</div>
+        <div class="plan-name">Business Growth (Standard)</div>
+        <div class="plan-desc">Ideal for growing businesses that want leads &amp; Google visibility.</div>
+        <div class="plan-price">₹11,999 <span>/ one-time</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Up to 5 Custom Pages (Home, About, Services, Work, Contact)</li>
+          <li>Custom Modern UI/UX Design</li>
+          <li>Google Business Profile Setup &amp; Optimization</li>
+          <li>Full On-Page SEO &amp; Speed Optimization</li>
+          <li>WhatsApp, Call &amp; Lead Capture Integration</li>
+          <li>SSL Setup &amp; Live Domain Deployment</li>
+          <li>Delivery in 7–10 Days</li>
+          <li>3 Months Free Support &amp; Minor Edits</li>
+        </ul>
+        <a href="#contact" class="btn-primary" onclick="selectPlan('Business Growth (Standard) - ₹11,999')">Choose Standard</a>
       </div>
-      <div class="card">
-        <span class="card-badge">Brand &amp; Web</span>
-        <h3>vickiestech.com</h3>
-        <p>Custom brand identity and clean web layout built for tech-focused services.</p>
+
+      <!-- Advance Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Pro Custom (Advance)</div>
+        <div class="plan-desc">For established brands needing high-converting features &amp; scale.</div>
+        <div class="plan-price">₹24,999 <span>/ one-time</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Up to 10 Custom Pages or Multi-Section Web App</li>
+          <li>Premium Animations &amp; Interactive Elements</li>
+          <li>Complete Technical &amp; On-Page SEO Audit</li>
+          <li>Google Analytics &amp; Conversion Tracking Setup</li>
+          <li>Custom Blog / Portfolio / Catalog Layout</li>
+          <li>Priority WhatsApp &amp; Call Consultation</li>
+          <li>Delivery in 12–18 Days</li>
+          <li>6 Months Free Priority Support</li>
+        </ul>
+        <a href="#contact" class="btn-outline" onclick="selectPlan('Pro Custom (Advance) - ₹24,999')">Choose Advance</a>
       </div>
     </div>
+
+    <p class="pricing-note">* Note: Domain name &amp; hosting charges are billed directly at actual provider rates (or you can use your existing domain/hosting). Custom requirements can be quoted separately.</p>
   </section>
 
-  <!-- Process -->
+  <!-- Portfolio -->
   <div class="alt-bg">
-    <section id="process">
+    <section id="portfolio">
       <div class="section-title">
-        <h2>How We Work</h2>
-        <p>Simple 3-step process from idea to live website.</p>
+        <h2>Featured Projects</h2>
+        <p>Some of the websites and digital assets we have worked on.</p>
       </div>
       <div class="grid-3">
         <div class="card">
-          <span class="card-badge">Step 1</span>
-          <h3>Discussion</h3>
-          <p>We understand your business, goals, and target audience to plan the right structure.</p>
+          <span class="card-badge">SEO Audit</span>
+          <h3>dkbrains.com</h3>
+          <p>Digital presence and SEO optimization audited for faster performance and better search visibility.</p>
         </div>
         <div class="card">
-          <span class="card-badge">Step 2</span>
-          <h3>Design &amp; Code</h3>
-          <p>We build your custom website with clean code, mobile responsiveness, and SEO basics.</p>
+          <span class="card-badge">On-Page SEO</span>
+          <h3>booknomics.com</h3>
+          <p>On-page SEO structure and content optimization review for improved organic reach.</p>
         </div>
         <div class="card">
-          <span class="card-badge">Step 3</span>
-          <h3>Launch &amp; Support</h3>
-          <p>After your review, we connect your domain, go live, and guide you through the next steps.</p>
+          <span class="card-badge">Brand &amp; Web</span>
+          <h3>vickiestech.com</h3>
+          <p>Custom brand identity and clean web layout built for tech-focused services.</p>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Contact Form (Web3Forms Integration) -->
-  <section id="contact">
+  <!-- Process -->
+  <section id="process">
     <div class="section-title">
-      <h2>Start a Project</h2>
-      <p>Tell us about your website idea and we'll get back to you soon.</p>
+      <h2>How We Work</h2>
+      <p>Simple 3-step process from idea to live website.</p>
     </div>
-    <div class="contact-container">
-      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="bf65bed8-5ca9-4c3d-9a89-aed0aa0a4a11">
-        
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="Enter your name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="contact-info">Email or Phone Number</label>
-          <input type="text" id="contact-info" name="email" placeholder="you@example.com or WhatsApp number" required>
-        </div>
-
-        <div class="form-group">
-          <label for="service">Service Needed</label>
-          <select id="service" name="service">
-            <option value="Custom Website">Custom Website</option>
-            <option value="Website Redesign">Website Redesign</option>
-            <option value="SEO & Google Listing">SEO &amp; Google Business Profile</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="message">Project Details</label>
-          <textarea id="message" name="message" rows="4" placeholder="Briefly describe what you need..." required></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
-        <div id="form-status"></div>
-      </form>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-badge">Step 1</span>
+        <h3>Discussion</h3>
+        <p>We understand your business, goals, and target audience to plan the right structure.</p>
+      </div>
+      <div class="card">
+        <span class="card-badge">Step 2</span>
+        <h3>Design &amp; Code</h3>
+        <p>We build your custom website with clean code, mobile responsiveness, and SEO basics.</p>
+      </div>
+      <div class="card">
+        <span class="card-badge">Step 3</span>
+        <h3>Launch &amp; Support</h3>
+        <p>After your review, we connect your domain, go live, and guide you through the next steps.</p>
+      </div>
     </div>
   </section>
+
+  <!-- Contact Form (Web3Forms Integration) -->
+  <div class="alt-bg">
+    <section id="contact">
+      <div class="section-title">
+        <h2>Start a Project</h2>
+        <p>Tell us about your website idea and we'll get back to you soon.</p>
+      </div>
+      <div class="contact-container">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="bf65bed8-5ca9-4c3d-9a89-aed0aa0a4a11">
+          
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-info">Email or Phone Number</label>
+            <input type="text" id="contact-info" name="email" placeholder="you@example.com or WhatsApp number" required>
+          </div>
+
+          <div class="form-group">
+            <label for="service">Service / Package Needed</label>
+            <select id="service" name="service">
+              <option value="Starter (Basic) - ₹4,999">Starter (Basic) - ₹4,999</option>
+              <option value="Business Growth (Standard) - ₹11,999">Business Growth (Standard) - ₹11,999</option>
+              <option value="Pro Custom (Advance) - ₹24,999">Pro Custom (Advance) - ₹24,999</option>
+              <option value="Website Redesign">Website Redesign</option>
+              <option value="SEO & Google Listing">SEO &amp; Google Business Profile</option>
+              <option value="Other / Custom Quote">Other / Custom Quote</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Briefly describe what you need..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+          <div id="form-status"></div>
+        </form>
+      </div>
+    </section>
+  </div>
 
   <!-- Footer -->
   <footer>
@@ -787,8 +976,19 @@
   <!-- Floating Right Pill -->
   <a href="#contact" class="message-pill">Leave a message</a>
 
-  <!-- Form Submission Feedback -->
+  <!-- Form Submission Feedback & Plan Selector -->
   <script>
+    function selectPlan(planName) {
+      const serviceSelect = document.getElementById('service');
+      const messageBox = document.getElementById('message');
+      if (serviceSelect) {
+        serviceSelect.value = planName;
+      }
+      if (messageBox && messageBox.value.trim() === '') {
+        messageBox.value = `Hi Connect Together, I am interested in the ${planName} package. Please share the next steps.`;
+      }
+    }
+
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
 
